@@ -1,0 +1,42 @@
+"""Module containing mechanism for calculating standard deviation between datasets.
+"""
+
+import glob
+import os
+import numpy as np
+
+from inflammation import models, views
+
+class CSVDataSource:
+    """
+    Loads patient data with inflammation values from csv files within a specified folder.
+    """
+    def __init__(self, dir_path):
+        self.dir_path = dir_path
+
+    def load_inflammation_data(self):
+        """Gets all the inflammation data from CSV files within a directory,"""
+        data_file_paths = glob.glob(os.path.join(self.dir_path, 'inflammation*.csv'))
+        if len(data_file_paths) == 0:
+            raise ValueError(f"No inflammation data CSV files found in path {self.dir_path}")
+        data = map(models.load_csv, data_file_paths)
+        return list(data)
+
+class JSONDataSource:
+    """
+    Loads patient data with inflammation values from JSON files within a specified folder.
+    """
+    def __init__(self, dir_path):
+        self.dir_path = dir_path
+
+    def load_inflammation_data(self):
+        """Gets all the inflammation data from JSON files within a directory,"""
+        data_file_paths = glob.glob(os.path.join(self.dir_path, 'inflammation*.json'))
+        if len(data_file_paths) == 0:
+            raise ValueError(f"No inflammation data JSON files found in path {self.dir_path}")
+        data = map(models.load_json, data_file_paths)
+        return list(data)
+
+
+
+
