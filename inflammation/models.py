@@ -49,7 +49,7 @@ def s_dev(data):
     daily_mean= np.mean(data, axis=0)
     devs = []
     for entry in data:
-        devs.append((entry - mmm) * (entry - mmm))
+        devs.append((entry - daily_mean) * (entry - daily_mean))
 
     s_dev2 = sum(devs) / len(data)
     s_dev = np.sqrt(s_dev2)
