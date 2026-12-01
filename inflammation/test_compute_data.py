@@ -4,6 +4,8 @@ import os
 import numpy.testing as npt
 import math
 
+import pytest
+
 def test_analyse_data_mock_source():
   data_source = Mock()
   mock_data = [[[0, 2, 0]],

@@ -38,5 +38,26 @@ class JSONDataSource:
         return list(data)
 
 
+def compute_standard_deviation_by_day(data):
+    """Compute the standard deviation by day of the daily means across datasets.
+
+    :param data: list of 2D inflammation arrays (one per dataset)
+    :returns: array with the standard deviation of the daily means for each day
+    """
+    means_by_day = map(models.daily_mean, data)
+    means_by_day_matrix = np.stack(list(means_by_day))
+    return np.std(means_by_day_matrix, axis=0)
 
 
+def analyse_data(data_source):
+    """Calculates the standard deviation by day between datasets.
+
+    Gets all the inflammation data from the given data source and works out
+    the standard deviation of the mean inflammation value for each day
+    across all datasets.
+
+    :param data_source: object with a load_inflammation_data() method
+    :returns: array with the standard deviation by day
+    """
+    data = data_source.load_inflammation_data()
+    return compute_standard_deviation_by_day(data)
