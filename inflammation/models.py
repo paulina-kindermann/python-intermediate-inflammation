@@ -7,6 +7,8 @@ inflammation data for a single patient taken over a number of days
 and each column represents a single day across all patients.
 """
 
+import json
+
 import numpy as np
 
 
@@ -16,6 +18,17 @@ def load_csv(filename):
     :param filename: Filename of CSV to load
     """
     return np.loadtxt(fname=filename, delimiter=',')
+
+def load_json(filename):
+    """Load a list of Numpy arrays from a JSON file.
+
+    :param filename: Filename of JSON to load; expects a list of records,
+        each with an 'observations' list
+    :returns: list of Numpy arrays, one per record
+    """
+    with open(filename, 'r', encoding='utf-8') as file:
+        data_as_json = json.load(file)
+        return [np.array(entry['observations']) for entry in data_as_json]
 
 def daily_mean(data):
     """Calculate the daily mean of a 2D inflammation data array.
@@ -54,3 +67,9 @@ def s_dev(data):
     s_dev2 = sum(devs) / len(data)
     s_dev = np.sqrt(s_dev2)
     return {'standard deviation': s_dev}
+
+
+class Patient:
+    """A patient in an inflammation study."""
+    def __init__(self, name):
+        self.name = name
